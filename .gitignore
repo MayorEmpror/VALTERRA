@@ -41,6 +41,11 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# Next.js app (frontend/)
+/frontend/node_modules/
+/frontend/.next/
+/frontend/AGENTS.md
+
 # cache
 .cache
 .eslintcache
