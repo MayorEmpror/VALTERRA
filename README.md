@@ -17,7 +17,7 @@ The project explores classical statistical learning techniques, including linear
 
 **Research focus:** Investigating whether probabilistic statistical learning models can produce more reliable and interpretable property valuations than conventional regression approaches.
 
-**Technology:** Python, NumPy, Pandas, Scikit-learn, Matplotlib, and Streamlit.
+**Technology:** Python, NumPy, Pandas, Scikit-learn, Matplotlib, and Streamlit for analysis; Next.js and Leaflet for the interactive dashboard.
 
 VALTERRA bridges statistical theory, empirical research, and practical machine learning engineering.
 
