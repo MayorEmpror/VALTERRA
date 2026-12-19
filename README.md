@@ -21,6 +21,27 @@ The project explores classical statistical learning techniques, including linear
 
 VALTERRA bridges statistical theory, empirical research, and practical machine learning engineering.
 
+## Dashboard
+
+The interactive map lives in `frontend/` as a Next.js app.
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000`. Every geocoded place is a marker sized by its listing count and coloured by its median price. Price-range, minimum-bedroom and place-name filters update the map, the place list and the statistics together; selecting a place opens a detail panel with its listings. Addresses that could not be geocoded appear under "Not on the map" instead of being placed arbitrarily.
+
+Data is generated in two steps:
+
+```bash
+python3 scripts/geocode_places.py          # fills data/place_coordinates.csv (cached, Nominatim rate-limited)
+python3 scripts/build_dashboard_data.py    # writes frontend/data/dashboard.json
+```
+
+The geocoder caches every address, including failures, so reruns only look up new addresses. It uses one request per second and a descriptive User-Agent, per the Nominatim usage policy.
+
 ## Dataset
 
 `data/Cleaned_Data.csv` contains a cleaned dataset of residential property listings used for modeling property values. Each row describes one listing.
@@ -39,6 +60,10 @@ The dataset contains 16,849 property listings across 6 columns.
 ## Repository layout
 
 - `data/Cleaned_Data.csv` — cleaned property listing dataset
+- `data/place_coordinates.csv` — cached Nominatim results per address
+- `frontend/` — Next.js dashboard (App Router, Leaflet)
+- `scripts/geocode_places.py` — address geocoding with caching
+- `scripts/build_dashboard_data.py` — aggregates listings into the dashboard JSON
 - `LICENSE` — MIT License
 
 ## License
